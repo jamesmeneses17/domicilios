@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,42 +14,59 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9; /* slate-100 */
-            color: #0f172a; /* slate-900 */
+            background-color: #f1f5f9;
+            /* slate-100 */
+            color: #0f172a;
+            /* slate-900 */
         }
+
         /* Animación suave para alertas toast y modales */
         @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
+
         .animate-fade-in-up {
             animation: fadeInUp 0.25s ease-out forwards;
         }
+
         /* Ocultar flechas en inputs numéricos */
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button {
             -webkit-appearance: none;
             margin: 0;
         }
+
         input[type=number] {
             -moz-appearance: textfield;
         }
     </style>
 </head>
+
 <body class="min-h-screen flex flex-col">
 
     <!-- ENCABEZADO -->
     <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
                 <h1 class="text-xl font-bold tracking-tight">Calculadora de Domicilios</h1>
                 <p class="text-xs text-slate-400">Liquidación 75% / 25% · Cupones · Comisiones</p>
             </div>
             <div class="flex items-center gap-2 self-end sm:self-auto">
-                <button id="btnCopySummaryHeader" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition">
+                <button id="btnCopySummaryHeader"
+                    class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition">
                     Copiar Resumen
                 </button>
-                <button id="btnClearAllHeader" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-rose-600/90 text-slate-300 hover:text-white text-sm font-medium px-3.5 py-2 rounded-xl border border-slate-700 hover:border-rose-500 transition">
+                <button id="btnClearAllHeader"
+                    class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-rose-600/90 text-slate-300 hover:text-white text-sm font-medium px-3.5 py-2 rounded-xl border border-slate-700 hover:border-rose-500 transition">
                     <span>Limpiar</span>
                 </button>
             </div>
@@ -71,7 +89,8 @@
             </div>
 
             <!-- Mi Ganancia Total -->
-            <div class="bg-emerald-50/70 rounded-xl p-5 shadow-sm border border-emerald-200 flex flex-col justify-between">
+            <div
+                class="bg-emerald-50/70 rounded-xl p-5 shadow-sm border border-emerald-200 flex flex-col justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Mi Ganancia Total</span>
                 <div class="mt-2">
                     <p id="statMyEarnings" class="text-2xl xl:text-3xl font-extrabold text-emerald-700">$0</p>
@@ -98,11 +117,14 @@
             </div>
 
             <!-- Saldo Final de Liquidación -->
-            <div id="cardFinalBalance" class="bg-slate-800 text-white rounded-xl p-5 shadow-md border border-slate-700 flex flex-col justify-between transition-colors duration-300">
-                <span id="finalBalanceBadge" class="text-xs font-bold uppercase tracking-wider text-slate-300">Saldo Final</span>
+            <div id="cardFinalBalance"
+                class="bg-slate-800 text-white rounded-xl p-5 shadow-md border border-slate-700 flex flex-col justify-between transition-colors duration-300">
+                <span id="finalBalanceBadge" class="text-xs font-bold uppercase tracking-wider text-slate-300">Saldo
+                    Final</span>
                 <div class="mt-2">
                     <p id="statFinalBalance" class="text-2xl xl:text-3xl font-extrabold">$0</p>
-                    <p id="statFinalBalanceLabel" class="text-xs text-slate-300 mt-1 font-medium">Quedas a paz y salvo</p>
+                    <p id="statFinalBalanceLabel" class="text-xs text-slate-300 mt-1 font-medium">Quedas a paz y salvo
+                    </p>
                 </div>
             </div>
         </section>
@@ -113,21 +135,26 @@
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <div>
                         <h2 class="text-lg font-bold text-slate-900">Pegado Rápido (WhatsApp / Notas)</h2>
-                        <p class="text-xs text-slate-500">La comisión extra se suma al total que debes entregar a la empresa.</p>
+                        <p class="text-xs text-slate-500">La comisión extra se suma al total que debes entregar a la
+                            empresa.</p>
                     </div>
-                    <button id="btnLoadExample" type="button" class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-1.5 rounded-lg transition">
+                    <button id="btnLoadExample" type="button"
+                        class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-1.5 rounded-lg transition">
                         Cargar ejemplo
                     </button>
                 </div>
 
-                <textarea id="bulkInput" rows="7" placeholder="Ejemplo:&#10;[25/12 12:11 a. m.] Alex: Particular pio12  7000&#10;[25/12 11:47 a. m.] Alex: Cupón r 6000&#10;[25/12 2:21 p. m.] Alex: Tardes campestres 10,000&#10;[25/12 3:44 p. m.] Alex: Particular 9,0000"
+                <textarea id="bulkInput" rows="7"
+                    placeholder="Ejemplo:&#10;[25/12 12:11 a. m.] Alex: Particular pio12  7000&#10;[25/12 11:47 a. m.] Alex: Cupón r 6000&#10;[25/12 2:21 p. m.] Alex: Tardes campestres 10,000&#10;[25/12 3:44 p. m.] Alex: Particular 9,0000"
                     class="w-full flex-1 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white focus:border-slate-500 focus:ring-2 focus:ring-slate-500/20 p-3.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition font-mono resize-y"></textarea>
 
                 <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="text-xs text-slate-500">
-                        Si no escribes un valor en la línea, se toma <span class="font-semibold text-slate-700">$6.000</span> por defecto.
+                        Si no escribes un valor en la línea, se toma <span
+                            class="font-semibold text-slate-700">$6.000</span> por defecto.
                     </div>
-                    <button id="btnProcessBulk" type="button" class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow transition">
+                    <button id="btnProcessBulk" type="button"
+                        class="inline-flex items-center justify-center bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white font-semibold text-sm px-5 py-2.5 rounded-xl shadow transition">
                         Procesar y Agregar
                     </button>
                 </div>
@@ -135,15 +162,19 @@
         </section>
 
         <!-- CONFIGURACIÓN RÁPIDA DE COMISIÓN -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <section
+            class="bg-white rounded-2xl shadow-sm border border-slate-200 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                <input type="checkbox" id="chkCommissionSplit" class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
+                <input type="checkbox" id="chkCommissionSplit"
+                    class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
                 <span class="text-sm text-slate-700 font-medium">
-                    Aplicar regla 75% / 25% también a las <span class="font-semibold">comisiones extras</span> (desmarcado = 100% para la empresa).
+                    Aplicar regla 75% / 25% también a las <span class="font-semibold">comisiones extras</span>
+                    (desmarcado = 100% para la empresa).
                 </span>
             </label>
             <div class="text-xs text-slate-500">
-                Fórmula liquidación: <span class="font-mono font-semibold text-slate-700">(25% empresa + com.) − (75% cupones)</span>
+                Fórmula liquidación: <span class="font-mono font-semibold text-slate-700">(25% empresa + com.) − (75%
+                    cupones)</span>
             </div>
         </section>
 
@@ -152,19 +183,30 @@
             <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base font-bold text-slate-900">Domicilios Registrados</h2>
-                    <p class="text-xs text-slate-500">Haz clic en el lápiz o en el valor para corregir montos, fecha o detalle.</p>
+                    <p class="text-xs text-slate-500">Haz clic en el lápiz o en el valor para corregir montos, fecha o
+                        detalle.</p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="flex items-center gap-1.5">
-                        <label for="filterDate" class="text-xs font-semibold text-slate-600">Filtrar día:</label>
-                        <select id="filterDate" class="text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+                        <label for="filterDate" class="text-xs font-semibold text-slate-600">Día:</label>
+                        <select id="filterDate"
+                            class="text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
                             <option value="ALL">Todos los días</option>
                         </select>
                     </div>
-                    <button id="btnCopySummaryTable" type="button" class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition">
+                    <div class="flex items-center gap-1.5">
+                        <label for="filterSender" class="text-xs font-semibold text-slate-600">Persona:</label>
+                        <select id="filterSender"
+                            class="text-xs font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-blue-500">
+                            <option value="ALL">Todas</option>
+                        </select>
+                    </div>
+                    <button id="btnCopySummaryTable" type="button"
+                        class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition">
                         Copiar resumen para WhatsApp
                     </button>
-                    <button id="btnClearAllTable" type="button" class="text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg transition">
+                    <button id="btnClearAllTable" type="button"
+                        class="text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg transition">
                         Limpiar todo
                     </button>
                 </div>
@@ -173,10 +215,12 @@
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                        <tr
+                            class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
                             <th class="py-3 px-4 font-semibold">#</th>
                             <th class="py-3 px-4 font-semibold">Fecha / Día</th>
                             <th class="py-3 px-4 font-semibold">Hora</th>
+                            <th class="py-3 px-4 font-semibold">Persona / Tel.</th>
                             <th class="py-3 px-4 font-semibold">Restaurante / Detalle</th>
                             <th class="py-3 px-4 font-semibold">Tipo</th>
                             <th class="py-3 px-4 font-semibold text-right">Valor</th>
@@ -198,6 +242,40 @@
                 <p class="text-xs text-slate-500 mt-1">Pega una lista arriba o pulsa "Cargar ejemplo".</p>
             </div>
         </section>
+
+        <!-- TABLA DE RESUMEN POR PERSONA / TELÉFONO -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-base font-bold text-slate-900">Resumen por Persona / Teléfono</h2>
+                    <p class="text-xs text-slate-500">Total de domicilios, ganancia, cupones y saldo a entregar a la
+                        empresa por cada domiciliario.</p>
+                </div>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr
+                            class="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b border-slate-200">
+                            <th class="py-3 px-4 font-semibold">Persona / Teléfono</th>
+                            <th class="py-3 px-4 font-semibold text-center">Domicilios</th>
+                            <th class="py-3 px-4 font-semibold text-right">Bruto</th>
+                            <th class="py-3 px-4 font-semibold text-right text-emerald-700">Gana (75%)</th>
+                            <th class="py-3 px-4 font-semibold text-right text-amber-700">Cupones (75%)</th>
+                            <th class="py-3 px-4 font-semibold text-right text-blue-700">Com. Extra</th>
+                            <th class="py-3 px-4 font-semibold text-right text-slate-700">Empresa (25% + Com.)</th>
+                            <th class="py-3 px-4 font-semibold text-right">Saldo Final</th>
+                        </tr>
+                    </thead>
+                    <tbody id="summaryByPersonBody" class="divide-y divide-slate-100 text-sm">
+                        <!-- Filas generadas dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyPersonState" class="py-8 px-4 text-center text-xs text-slate-500">
+                Sin datos por persona todavía.
+            </div>
+        </section>
     </main>
 
     <!-- PIE DE PÁGINA -->
@@ -206,13 +284,18 @@
     </footer>
 
     <!-- MODAL DE CONFIRMACIÓN PERSONALIZADO (Sin usar confirm()) -->
-    <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div id="confirmModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 animate-fade-in-up">
             <h3 class="text-base font-bold text-slate-900 mb-2">¿Limpiar todos los registros?</h3>
-            <p class="text-sm text-slate-600 mb-5">Esta acción eliminará todos los domicilios guardados del día y no se puede deshacer.</p>
+            <p class="text-sm text-slate-600 mb-5">Esta acción eliminará todos los domicilios guardados del día y no se
+                puede deshacer.</p>
             <div class="flex justify-end gap-2">
-                <button id="btnCancelClear" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
-                <button id="btnConfirmClear" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition">Sí, limpiar todo</button>
+                <button id="btnCancelClear" type="button"
+                    class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancelar</button>
+                <button id="btnConfirmClear" type="button"
+                    class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition">Sí,
+                    limpiar todo</button>
             </div>
         </div>
     </div>
@@ -232,6 +315,7 @@
         let records = [];
         let splitCommission = false;
         let selectedDateFilter = 'ALL';
+        let selectedSenderFilter = 'ALL';
 
         // Referencias DOM
         const els = {
@@ -240,8 +324,11 @@
             btnProcessBulk: document.getElementById('btnProcessBulk'),
             chkCommissionSplit: document.getElementById('chkCommissionSplit'),
             filterDate: document.getElementById('filterDate'),
+            filterSender: document.getElementById('filterSender'),
             recordsTableBody: document.getElementById('recordsTableBody'),
+            summaryByPersonBody: document.getElementById('summaryByPersonBody'),
             emptyState: document.getElementById('emptyState'),
+            emptyPersonState: document.getElementById('emptyPersonState'),
             // Stats
             statTotalCount: document.getElementById('statTotalCount'),
             statGrossTotal: document.getElementById('statGrossTotal'),
@@ -342,6 +429,7 @@
             let cleaned = String(rawLine || '').replace(/[\u00a0\u202f]/g, ' ').trim();
             let date = '';
             let time = '';
+            let sender = '';
 
             // Formato típico: [25/12 12:11 a. m.] Alex: Mensaje
             if (cleaned.startsWith('[')) {
@@ -354,27 +442,72 @@
                     const timeMatch = inside.match(/(\d{1,2}:\d{2}(?:\s*[ap]\.?\s*m\.?)?)/i);
                     if (timeMatch) time = timeMatch[1].replace(/\s+/g, ' ').trim();
 
-                    // Tomar todo lo que está después del primer ":" tras el corchete de cierre
+                    // Tomar el remitente y el mensaje después del primer ":" tras el corchete de cierre
                     const afterBracket = cleaned.slice(closeIdx + 1).trim();
                     const colonIdx = afterBracket.indexOf(':');
-                    cleaned = colonIdx !== -1 ? afterBracket.slice(colonIdx + 1).trim() : afterBracket;
+                    if (colonIdx !== -1) {
+                        sender = afterBracket.slice(0, colonIdx).trim();
+                        cleaned = afterBracket.slice(colonIdx + 1).trim();
+                    } else {
+                        cleaned = afterBracket;
+                    }
                 }
             } else {
                 // Formato alternativo sin corchetes: 25/12, 12:11 a. m. - Alex: Mensaje
-                const waAltRegex = /^(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?),?\s*(\d{1,2}:\d{2}(?:\s*[ap]\.?\s*m\.?)?)\s*[-–]\s*[^:]+:\s*(.*)$/i;
+                const waAltRegex = /^(\d{1,2}\/\d{1,2}(?:\/\d{2,4})?),?\s*(\d{1,2}:\d{2}(?:\s*[ap]\.?\s*m\.?)?)\s*[-–]\s*([^:]+):\s*(.*)$/i;
                 const altMatch = cleaned.match(waAltRegex);
                 if (altMatch) {
                     date = altMatch[1].trim();
                     time = altMatch[2].replace(/\s+/g, ' ').trim();
-                    cleaned = altMatch[3].trim();
+                    sender = altMatch[3].trim();
+                    cleaned = altMatch[4].trim();
                 }
             }
 
-            return { date, time, content: cleaned };
+            return { date, time, sender, content: cleaned, hasHeader: Boolean(date || time || sender) };
+        }
+
+        function extractStandaloneCommission(line) {
+            const cleaned = String(line || '').replace(/[\u00a0\u202f]/g, ' ').trim();
+            const match = cleaned.match(/^(?:comisi[oó]n|comision|com|c)\b\s*[:=]?\s*\$?\s*([\d.,]+)\s*$/i);
+            if (!match) return null;
+            const parsed = parseNumberToken(match[1]);
+            return parsed.value > 0 ? parsed.value : null;
+        }
+
+        function parseBulkText(rawText) {
+            const rawLines = String(rawText || '').split(/\r?\n/);
+            const results = [];
+
+            for (const line of rawLines) {
+                const trimmed = line.replace(/[\u00a0\u202f]/g, ' ').trim();
+                if (!trimmed) continue;
+
+                const header = stripWhatsAppHeader(trimmed);
+                // Si la línea no trae encabezado de WhatsApp y es solo una comisión (ej: "Comisión $2.000" o "C 2000"),
+                // se suma al último domicilio registrado en vez de crear uno nuevo.
+                if (!header.hasHeader && results.length > 0) {
+                    const extraComm = extractStandaloneCommission(trimmed);
+                    if (extraComm !== null) {
+                        const prev = results[results.length - 1];
+                        prev.commission = (Number(prev.commission) || 0) + extraComm;
+                        if (prev.type !== 'cupon') {
+                            prev.type = 'particular';
+                        }
+                        continue;
+                    }
+                }
+
+                const parsed = parseLine(trimmed);
+                if (parsed) {
+                    results.push(parsed);
+                }
+            }
+            return results;
         }
 
         function parseLine(rawLine) {
-            const { date, time, content } = stripWhatsAppHeader(rawLine);
+            const { date, time, sender, content } = stripWhatsAppHeader(rawLine);
             if (!content) return null;
 
             const norm = normalizeText(content);
@@ -387,8 +520,8 @@
             let warning = null;
             let workingText = content;
 
-            // Extraer comisión si existe patrón explícito: "comision 2000", "com 1500", "+ 1500"
-            const commRegex = /(?:\b(?:comision|comisi[oó]n|com)\b\s*[:=]?\s*\$?\s*([\d.,]+))|(?:\+\s*\$?\s*([\d.,]+))/i;
+            // Extraer comisión si existe patrón explícito: "comision 2000", "com 1500", "c 2000", "+ 1500"
+            const commRegex = /(?:\b(?:comision|comisi[oó]n|com|c)\b\s*[:=]?\s*\$?\s*([\d.,]+))|(?:\+\s*\$?\s*([\d.,]+))/i;
             const commMatch = workingText.match(commRegex);
 
             if (commMatch) {
@@ -445,6 +578,7 @@
                 id: Date.now() + Math.floor(Math.random() * 100000),
                 date: date || defaultDate,
                 time,
+                sender: sender || 'Sin nombre',
                 base,
                 type,
                 commission,
@@ -461,8 +595,11 @@
         }
 
         function getFilteredRecords() {
-            if (selectedDateFilter === 'ALL') return records;
-            return records.filter(r => (r.date || 'Sin fecha') === selectedDateFilter);
+            return records.filter(r => {
+                const matchDate = selectedDateFilter === 'ALL' || (r.date || 'Sin fecha') === selectedDateFilter;
+                const matchSender = selectedSenderFilter === 'ALL' || (r.sender || 'Sin nombre') === selectedSenderFilter;
+                return matchDate && matchSender;
+            });
         }
 
         function updateDateFilterOptions() {
@@ -478,6 +615,19 @@
                 selectedDateFilter = 'ALL';
             }
             els.filterDate.value = selectedDateFilter;
+
+            const senders = Array.from(new Set(records.map(r => r.sender || 'Sin nombre')));
+            const currentSender = selectedSenderFilter;
+            els.filterSender.innerHTML = `<option value="ALL">Todas (${senders.length})</option>` +
+                senders.map(s => {
+                    const count = records.filter(r => (r.sender || 'Sin nombre') === s).length;
+                    return `<option value="${escapeHTML(s)}">${escapeHTML(s)} (${count})</option>`;
+                }).join('');
+
+            if (currentSender !== 'ALL' && !senders.includes(currentSender)) {
+                selectedSenderFilter = 'ALL';
+            }
+            els.filterSender.value = selectedSenderFilter;
         }
 
         /**
@@ -689,6 +839,7 @@
                             <td class="py-3 px-4 text-slate-400 font-medium">${idx + 1}</td>
                             <td class="py-3 px-4 whitespace-nowrap">${dateCell}</td>
                             <td class="py-3 px-4 text-xs font-mono text-slate-500 whitespace-nowrap">${escapeHTML(item.time || '—')}</td>
+                            <td class="py-3 px-4 text-xs font-semibold text-slate-700 whitespace-nowrap">${escapeHTML(item.sender || 'Sin nombre')}</td>
                             <td class="py-3 px-4 font-medium text-slate-800 max-w-xs">${detailCell}</td>
                             <td class="py-3 px-4 whitespace-nowrap">${badge}</td>
                             <td class="py-3 px-4 text-right whitespace-nowrap">${valueCell}</td>
@@ -712,6 +863,48 @@
                         </tr>
                     `;
                 }).join('');
+            }
+
+            // Resumen por Persona / Teléfono (según filtro de fecha)
+            const dateFiltered = records.filter(r => selectedDateFilter === 'ALL' || (r.date || 'Sin fecha') === selectedDateFilter);
+            const grouped = new Map();
+            dateFiltered.forEach(item => {
+                const key = item.sender || 'Sin nombre';
+                if (!grouped.has(key)) grouped.set(key, []);
+                grouped.get(key).push(item);
+            });
+
+            if (grouped.size === 0) {
+                els.summaryByPersonBody.innerHTML = '';
+                els.emptyPersonState.classList.remove('hidden');
+            } else {
+                els.emptyPersonState.classList.add('hidden');
+                const rows = Array.from(grouped.entries()).map(([person, list]) => {
+                    const ps = calculateSummary(list);
+                    const balClass = ps.finalBalance > 0
+                        ? 'text-rose-700 font-bold'
+                        : ps.finalBalance < 0
+                            ? 'text-emerald-700 font-bold'
+                            : 'text-slate-600 font-semibold';
+                    const balText = ps.finalBalance > 0
+                        ? `Entrega ${formatCOP(ps.finalBalance)}`
+                        : ps.finalBalance < 0
+                            ? `A favor ${formatCOP(Math.abs(ps.finalBalance))}`
+                            : '$0';
+                    return `
+                        <tr class="hover:bg-slate-50/80 transition">
+                            <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">${escapeHTML(person)}</td>
+                            <td class="py-3 px-4 text-center font-medium text-slate-700">${ps.totalCount}</td>
+                            <td class="py-3 px-4 text-right font-medium text-slate-700 whitespace-nowrap">${formatCOP(ps.grossTotal)}</td>
+                            <td class="py-3 px-4 text-right font-semibold text-emerald-700 whitespace-nowrap">${formatCOP(ps.myTotalEarnings)}</td>
+                            <td class="py-3 px-4 text-right font-semibold text-amber-700 whitespace-nowrap">${formatCOP(ps.couponsOwed75Total)}</td>
+                            <td class="py-3 px-4 text-right font-semibold whitespace-nowrap ${ps.totalCommissions > 0 ? 'text-blue-700' : 'text-slate-300'}">${ps.totalCommissions > 0 ? formatCOP(ps.totalCommissions) : '—'}</td>
+                            <td class="py-3 px-4 text-right font-semibold text-slate-800 whitespace-nowrap">${formatCOP(ps.totalCompanyOwed)}</td>
+                            <td class="py-3 px-4 text-right whitespace-nowrap ${balClass}">${balText}</td>
+                        </tr>
+                    `;
+                });
+                els.summaryByPersonBody.innerHTML = rows.join('');
             }
         }
 
@@ -844,20 +1037,13 @@
                 showToast('Pega al menos una línea para procesar', 'warning');
                 return;
             }
-            const lines = raw.split(/\r?\n/);
-            let added = 0;
-            lines.forEach(line => {
-                const parsed = parseLine(line);
-                if (parsed) {
-                    records.push(parsed);
-                    added++;
-                }
-            });
-            if (added > 0) {
+            const parsedList = parseBulkText(raw);
+            if (parsedList.length > 0) {
+                records.push(...parsedList);
                 els.bulkInput.value = '';
                 saveState();
                 render();
-                showToast(`Se agregaron ${added} domicilios correctamente`, 'success');
+                showToast(`Se agregaron ${parsedList.length} domicilios correctamente`, 'success');
             } else {
                 showToast('No se encontraron líneas válidas', 'warning');
             }
@@ -866,6 +1052,12 @@
         // Filtro por día / fecha
         els.filterDate.addEventListener('change', () => {
             selectedDateFilter = els.filterDate.value;
+            render();
+        });
+
+        // Filtro por persona / teléfono
+        els.filterSender.addEventListener('change', () => {
+            selectedSenderFilter = els.filterSender.value;
             render();
         });
 
@@ -910,4 +1102,5 @@
         render();
     </script>
 </body>
+
 </html>
