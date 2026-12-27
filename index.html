@@ -11,6 +11,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Librerías para exportar a Excel (.xlsx) e Imagen (.png) desde cdnjs (más estable) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -80,11 +83,11 @@
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             <!-- Total Domicilios -->
             <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Domicilios</span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Domicilios</span>
                 <div class="mt-2">
-                    <p id="statTotalCount" class="text-3xl font-extrabold text-slate-900">0</p>
-                    <p id="statGrossTotal" class="text-xs font-semibold text-slate-700 mt-1">Bruto: $0</p>
-                    <p id="statBreakdown" class="text-[11px] text-slate-500 mt-0.5">0 norm · 0 cup · 0 com</p>
+                    <p id="statTotalCount" class="text-2xl xl:text-3xl font-extrabold text-slate-800">0</p>
+                    <p id="statGrossTotal" class="text-xs text-slate-500 mt-1">Bruto: $0</p>
+                    <p id="statBreakdown" class="text-[11px] text-slate-400 mt-0.5">0 norm • 0 cup • 0 com</p>
                 </div>
             </div>
 
@@ -94,7 +97,7 @@
                 <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Mi Ganancia Total</span>
                 <div class="mt-2">
                     <p id="statMyEarnings" class="text-2xl xl:text-3xl font-extrabold text-emerald-700">$0</p>
-                    <p id="statEarningsSub" class="text-xs text-emerald-600/80 mt-1">75% bases + $0 comisiones</p>
+                    <p id="statEarningsSub" class="text-xs text-emerald-600/80 mt-1">75% de los bases</p>
                 </div>
             </div>
 
@@ -164,17 +167,13 @@
         <!-- CONFIGURACIÓN RÁPIDA DE COMISIÓN -->
         <section
             class="bg-white rounded-2xl shadow-sm border border-slate-200 px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
-                <input type="checkbox" id="chkCommissionSplit"
-                    class="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500">
-                <span class="text-sm text-slate-700 font-medium">
-                    Aplicar regla 75% / 25% también a las <span class="font-semibold">comisiones extras</span>
-                    (desmarcado = 100% para la empresa).
-                </span>
-            </label>
+            <div class="text-sm text-slate-700 font-medium">
+                Regla activa: la <span class="font-semibold text-slate-900">comisión extra es 100% para la
+                    empresa</span> (se suma completa al saldo a entregar).
+            </div>
             <div class="text-xs text-slate-500">
-                Fórmula liquidación: <span class="font-mono font-semibold text-slate-700">(25% empresa + com.) − (75%
-                    cupones)</span>
+                Fórmula liquidación: <span class="font-mono font-semibold text-slate-700">(25% empresa + 100% com.) −
+                    (75% cupones)</span>
             </div>
         </section>
 
@@ -204,6 +203,21 @@
                     <button id="btnCopySummaryTable" type="button"
                         class="text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition">
                         Copiar resumen para WhatsApp
+                    </button>
+                    <button id="btnExportRecordsExcel" type="button"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-lg transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="18" rx="2" fill="#1D6F42" />
+                            <path d="M13 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7V3z" fill="#21A366" />
+                            <path
+                                d="M6.8 8.5l2.2 3.5-2.3 3.5h1.8l1.4-2.3 1.4 2.3h1.8L10.8 12 13 8.5h-1.8L9.9 10.7 8.6 8.5H6.8z"
+                                fill="#FFFFFF" />
+                            <rect x="14.5" y="7" width="5" height="2" rx="0.5" fill="#FFFFFF" opacity="0.85" />
+                            <rect x="14.5" y="11" width="5" height="2" rx="0.5" fill="#FFFFFF" opacity="0.85" />
+                            <rect x="14.5" y="15" width="5" height="2" rx="0.5" fill="#FFFFFF" opacity="0.85" />
+                        </svg>
+                        <span>Exportar Excel</span>
                     </button>
                     <button id="btnClearAllTable" type="button"
                         class="text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg transition">
@@ -244,12 +258,34 @@
         </section>
 
         <!-- TABLA DE RESUMEN POR PERSONA / TELÉFONO -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <section id="summaryByPersonSection"
+            class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                 <div>
                     <h2 class="text-base font-bold text-slate-900">Resumen por Persona / Teléfono</h2>
-                    <p class="text-xs text-slate-500">Total de domicilios, ganancia, cupones y saldo a entregar a la
-                        empresa por cada domiciliario.</p>
+                    <p class="text-xs text-slate-500">Total de domicilios, ganancia, cupones, 25% empresa, comisiones y
+                        saldo final por domiciliario.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="btnExportPersonExcel" type="button"
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 px-3 py-1.5 rounded-lg transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24"
+                            aria-hidden="true">
+                            <rect x="2" y="3" width="20" height="18" rx="2" fill="#1D6F42" />
+                            <path d="M13 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7V3z" fill="#21A366" />
+                            <path
+                                d="M6.8 8.5l2.2 3.5-2.3 3.5h1.8l1.4-2.3 1.4 2.3h1.8L10.8 12 13 8.5h-1.8L9.9 10.7 8.6 8.5H6.8z"
+                                fill="#FFFFFF" />
+                            <rect x="14.5" y="7" width="5" height="2" rx="0.5" fill="#FFFFFF" opacity="0.85" />
+                            <rect x="14.5" y="11" width="5" height="2" rx="0.5" fill="#FFFFFF" opacity="0.85" />
+                            <rect x="14.5" y="15" width="5" height="2" rx="0.5" fill="#FFFFFF" opacity="0.85" />
+                        </svg>
+                        <span>Exportar Excel</span>
+                    </button>
+                    <button id="btnExportPersonImage" type="button"
+                        class="text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-300 px-3 py-1.5 rounded-lg transition">
+                        Exportar Imagen
+                    </button>
                 </div>
             </div>
             <div class="overflow-x-auto">
@@ -262,8 +298,9 @@
                             <th class="py-3 px-4 font-semibold text-right">Bruto</th>
                             <th class="py-3 px-4 font-semibold text-right text-emerald-700">Gana (75%)</th>
                             <th class="py-3 px-4 font-semibold text-right text-amber-700">Cupones (75%)</th>
+                            <th class="py-3 px-4 font-semibold text-right text-slate-700">Empresa 25%</th>
                             <th class="py-3 px-4 font-semibold text-right text-blue-700">Com. Extra</th>
-                            <th class="py-3 px-4 font-semibold text-right text-slate-700">Empresa (25% + Com.)</th>
+                            <th class="py-3 px-4 font-semibold text-right text-slate-900">Total Empresa</th>
                             <th class="py-3 px-4 font-semibold text-right">Saldo Final</th>
                         </tr>
                     </thead>
@@ -310,10 +347,8 @@
          * =====================================================
          */
         const STORAGE_KEY = 'calculadora_domicilios_v1';
-        const SPLIT_KEY = 'calculadora_domicilios_split_comm_v1';
 
         let records = [];
-        let splitCommission = false;
         let selectedDateFilter = 'ALL';
         let selectedSenderFilter = 'ALL';
 
@@ -322,7 +357,6 @@
             bulkInput: document.getElementById('bulkInput'),
             btnLoadExample: document.getElementById('btnLoadExample'),
             btnProcessBulk: document.getElementById('btnProcessBulk'),
-            chkCommissionSplit: document.getElementById('chkCommissionSplit'),
             filterDate: document.getElementById('filterDate'),
             filterSender: document.getElementById('filterSender'),
             recordsTableBody: document.getElementById('recordsTableBody'),
@@ -345,6 +379,10 @@
             // Buttons
             btnCopySummaryHeader: document.getElementById('btnCopySummaryHeader'),
             btnCopySummaryTable: document.getElementById('btnCopySummaryTable'),
+            btnExportRecordsExcel: document.getElementById('btnExportRecordsExcel'),
+            btnExportPersonExcel: document.getElementById('btnExportPersonExcel'),
+            btnExportPersonImage: document.getElementById('btnExportPersonImage'),
+            summaryByPersonSection: document.getElementById('summaryByPersonSection'),
             btnClearAllHeader: document.getElementById('btnClearAllHeader'),
             btnClearAllTable: document.getElementById('btnClearAllTable'),
             // Modal
@@ -638,7 +676,6 @@
         function saveState() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-                localStorage.setItem(SPLIT_KEY, JSON.stringify(splitCommission));
             } catch (e) {
                 console.error('Error guardando en localStorage:', e);
             }
@@ -647,13 +684,8 @@
         function loadState() {
             try {
                 const savedRecords = localStorage.getItem(STORAGE_KEY);
-                const savedSplit = localStorage.getItem(SPLIT_KEY);
                 if (savedRecords) {
                     records = JSON.parse(savedRecords);
-                }
-                if (savedSplit !== null) {
-                    splitCommission = JSON.parse(savedSplit);
-                    els.chkCommissionSplit.checked = splitCommission;
                 }
             } catch (e) {
                 console.error('Error cargando de localStorage:', e);
@@ -693,19 +725,14 @@
                 } else if (item.type === 'particular') {
                     countParticular++;
                     totalCommissions += comm;
-                    if (splitCommission) {
-                        myCommissionShare += Math.round(comm * 0.75);
-                        companyCommissionShare += Math.round(comm * 0.25);
-                    } else {
-                        // Por defecto, la comisión extra es 100% para la empresa
-                        companyCommissionShare += comm;
-                    }
+                    // La comisión extra siempre es 100% para la empresa
+                    companyCommissionShare += comm;
                 }
             });
 
             const totalCompanyOwed = companyBase25Total + companyCommissionShare;
-            const myTotalEarnings = myBase75Total + myCommissionShare;
-            // Fórmula de liquidación: (25% empresa + comisiones empresa) - (75% total cupones)
+            const myTotalEarnings = myBase75Total;
+            // Fórmula de liquidación: (25% empresa + 100% comisiones) - (75% total cupones)
             const finalBalance = totalCompanyOwed - couponsOwed75Total;
 
             return {
@@ -891,6 +918,9 @@
                         : ps.finalBalance < 0
                             ? `A favor ${formatCOP(Math.abs(ps.finalBalance))}`
                             : '$0';
+                    const companyBreakdown = ps.companyCommissionShare > 0
+                        ? `<div class="text-[10px] font-normal text-slate-500">${formatCOP(ps.companyBase25Total)} + ${formatCOP(ps.companyCommissionShare)}</div>`
+                        : '';
                     return `
                         <tr class="hover:bg-slate-50/80 transition">
                             <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">${escapeHTML(person)}</td>
@@ -898,8 +928,9 @@
                             <td class="py-3 px-4 text-right font-medium text-slate-700 whitespace-nowrap">${formatCOP(ps.grossTotal)}</td>
                             <td class="py-3 px-4 text-right font-semibold text-emerald-700 whitespace-nowrap">${formatCOP(ps.myTotalEarnings)}</td>
                             <td class="py-3 px-4 text-right font-semibold text-amber-700 whitespace-nowrap">${formatCOP(ps.couponsOwed75Total)}</td>
-                            <td class="py-3 px-4 text-right font-semibold whitespace-nowrap ${ps.totalCommissions > 0 ? 'text-blue-700' : 'text-slate-300'}">${ps.totalCommissions > 0 ? formatCOP(ps.totalCommissions) : '—'}</td>
-                            <td class="py-3 px-4 text-right font-semibold text-slate-800 whitespace-nowrap">${formatCOP(ps.totalCompanyOwed)}</td>
+                            <td class="py-3 px-4 text-right font-semibold text-slate-700 whitespace-nowrap">${formatCOP(ps.companyBase25Total)}</td>
+                            <td class="py-3 px-4 text-right font-semibold whitespace-nowrap ${ps.totalCommissions > 0 ? 'text-blue-700' : 'text-slate-300'}">${ps.totalCommissions > 0 ? formatCOP(ps.totalCommissions) : '$0'}</td>
+                            <td class="py-3 px-4 text-right font-bold text-slate-900 whitespace-nowrap">${formatCOP(ps.totalCompanyOwed)}${companyBreakdown}</td>
                             <td class="py-3 px-4 text-right whitespace-nowrap ${balClass}">${balText}</td>
                         </tr>
                     `;
@@ -1010,6 +1041,266 @@
 
         /**
          * =====================================================
+         * EXPORTAR A EXCEL (.xlsx) E IMAGEN (.png)
+         * =====================================================
+         */
+        function getDateSuffixForFile() {
+            const raw = selectedDateFilter === 'ALL' ? getTodayShortDate() : selectedDateFilter;
+            return raw.replace(/[^\dA-Za-z_-]/g, '-');
+        }
+
+        // Respaldo nativo CSV compatible con Excel en español (separador ; y BOM UTF-8)
+        function downloadCSVFallback(rows, filename) {
+            if (!rows || rows.length === 0) return;
+            const headers = Object.keys(rows[0]);
+            const escapeCSV = (val) => {
+                const str = String(val ?? '');
+                if (/[;"\n\r]/.test(str)) {
+                    return `"${str.replace(/"/g, '""')}"`;
+                }
+                return str;
+            };
+            const csvLines = [
+                headers.map(escapeCSV).join(';'),
+                ...rows.map(r => headers.map(h => escapeCSV(r[h])).join(';'))
+            ];
+            const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename.replace(/\.xlsx$/i, '.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportRecordsToExcel() {
+            const filtered = getFilteredRecords();
+            if (filtered.length === 0) {
+                showToast('No hay domicilios registrados para exportar', 'warning');
+                return;
+            }
+
+            const rows = filtered.map((item, idx) => {
+                const base = Number(item.base) || 0;
+                const comm = Number(item.commission) || 0;
+                const my75 = Math.round(base * 0.75);
+                const comp25 = Math.round(base * 0.25);
+                const tipoTexto = item.type === 'cupon'
+                    ? 'Cupón'
+                    : item.type === 'particular'
+                        ? 'Part. + Com.'
+                        : 'Part. / Rest.';
+                return {
+                    '#': idx + 1,
+                    'Fecha / Día': item.date || '',
+                    'Hora': item.time || '',
+                    'Persona / Teléfono': item.sender || 'Sin nombre',
+                    'Restaurante / Detalle': item.note || '-',
+                    'Tipo': tipoTexto,
+                    'Valor': base,
+                    'Mi 75%': my75,
+                    'Empresa 25%': comp25,
+                    'Com. Extra': comm
+                };
+            });
+
+            const filename = `domicilios_${getDateSuffixForFile()}.xlsx`;
+            if (typeof XLSX !== 'undefined') {
+                const ws = XLSX.utils.json_to_sheet(rows);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Domicilios');
+                XLSX.writeFile(wb, filename);
+                showToast('Excel de domicilios descargado (.xlsx)', 'success');
+            } else {
+                downloadCSVFallback(rows, filename);
+                showToast('Domicilios descargados en Excel (.csv)', 'success');
+            }
+        }
+
+        function exportPersonSummaryToExcel() {
+            const dateFiltered = records.filter(r => selectedDateFilter === 'ALL' || (r.date || 'Sin fecha') === selectedDateFilter);
+            if (dateFiltered.length === 0) {
+                showToast('No hay datos por persona para exportar', 'warning');
+                return;
+            }
+
+            const grouped = new Map();
+            dateFiltered.forEach(item => {
+                const key = item.sender || 'Sin nombre';
+                if (!grouped.has(key)) grouped.set(key, []);
+                grouped.get(key).push(item);
+            });
+
+            const rows = Array.from(grouped.entries()).map(([person, list]) => {
+                const ps = calculateSummary(list);
+                return {
+                    'Persona / Teléfono': person,
+                    'Domicilios': ps.totalCount,
+                    'Bruto': ps.grossTotal,
+                    'Gana (75%)': ps.myTotalEarnings,
+                    'Cupones (75%)': ps.couponsOwed75Total,
+                    'Empresa 25%': ps.companyBase25Total,
+                    'Com. Extra': ps.totalCommissions,
+                    'Total Empresa (25% + Com.)': ps.totalCompanyOwed,
+                    'Saldo Final': ps.finalBalance,
+                    'Estado': ps.finalBalance > 0
+                        ? `Entrega ${formatCOP(ps.finalBalance)}`
+                        : ps.finalBalance < 0
+                            ? `A favor ${formatCOP(Math.abs(ps.finalBalance))}`
+                            : 'Paz y salvo'
+                };
+            });
+
+            const filename = `resumen_personas_${getDateSuffixForFile()}.xlsx`;
+            if (typeof XLSX !== 'undefined') {
+                const ws = XLSX.utils.json_to_sheet(rows);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, 'Resumen por Persona');
+                XLSX.writeFile(wb, filename);
+                showToast('Excel de resumen por persona descargado (.xlsx)', 'success');
+            } else {
+                downloadCSVFallback(rows, filename);
+                showToast('Resumen descargado en Excel (.csv)', 'success');
+            }
+        }
+
+        // Respaldo nativo para dibujar la tabla en PNG sin depender de librerías externas
+        function exportPersonSummaryCanvasFallback(dateFiltered) {
+            const grouped = new Map();
+            dateFiltered.forEach(item => {
+                const key = item.sender || 'Sin nombre';
+                if (!grouped.has(key)) grouped.set(key, []);
+                grouped.get(key).push(item);
+            });
+
+            const entries = Array.from(grouped.entries()).map(([person, list]) => ({
+                person,
+                ps: calculateSummary(list)
+            }));
+
+            const colWidths = [200, 95, 110, 115, 120, 115, 110, 130, 150];
+            const totalW = colWidths.reduce((a, b) => a + b, 0) + 48;
+            const rowH = 44;
+            const headerH = 74;
+            const tableHeaderH = 42;
+            const totalH = headerH + tableHeaderH + entries.length * rowH + 36;
+
+            const canvas = document.createElement('canvas');
+            canvas.width = totalW * 2;
+            canvas.height = totalH * 2;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(2, 2);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, totalW, totalH);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 18px Inter, Arial, sans-serif';
+            ctx.fillText('Resumen por Persona / Teléfono', 24, 34);
+            ctx.fillStyle = '#64748b';
+            ctx.font = '12px Inter, Arial, sans-serif';
+            const subDate = selectedDateFilter === 'ALL' ? 'Todos los días' : `Día: ${selectedDateFilter}`;
+            ctx.fillText(`${subDate} · Calculadora de Domicilios`, 24, 54);
+
+            const headers = ['PERSONA', 'DOMICILIOS', 'BRUTO', 'GANA (75%)', 'CUPONES (75%)', 'EMPRESA 25%', 'COM. EXTRA', 'TOTAL EMPRESA', 'SALDO FINAL'];
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(24, headerH, totalW - 48, tableHeaderH);
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(24, headerH, totalW - 48, tableHeaderH);
+
+            ctx.font = 'bold 11px Inter, Arial, sans-serif';
+            ctx.fillStyle = '#475569';
+            let x = 24;
+            headers.forEach((h, i) => {
+                ctx.textAlign = i === 0 ? 'left' : i === 1 ? 'center' : 'right';
+                const tx = i === 0 ? x + 10 : i === 1 ? x + colWidths[i] / 2 : x + colWidths[i] - 10;
+                ctx.fillText(h, tx, headerH + 25);
+                x += colWidths[i];
+            });
+
+            entries.forEach((entry, rIdx) => {
+                const y = headerH + tableHeaderH + rIdx * rowH;
+                const { person, ps } = entry;
+                if (rIdx % 2 === 1) {
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fillRect(24, y, totalW - 48, rowH);
+                }
+                ctx.strokeStyle = '#e2e8f0';
+                ctx.beginPath();
+                ctx.moveTo(24, y + rowH);
+                ctx.lineTo(totalW - 24, y + rowH);
+                ctx.stroke();
+
+                const balText = ps.finalBalance > 0
+                    ? `Entrega ${formatCOP(ps.finalBalance)}`
+                    : ps.finalBalance < 0
+                        ? `A favor ${formatCOP(Math.abs(ps.finalBalance))}`
+                        : '$0';
+                const balColor = ps.finalBalance > 0 ? '#be123c' : ps.finalBalance < 0 ? '#047857' : '#475569';
+
+                const vals = [
+                    { text: person, color: '#0f172a', bold: true },
+                    { text: String(ps.totalCount), color: '#334155', bold: false },
+                    { text: formatCOP(ps.grossTotal), color: '#334155', bold: false },
+                    { text: formatCOP(ps.myTotalEarnings), color: '#047857', bold: true },
+                    { text: formatCOP(ps.couponsOwed75Total), color: '#b45309', bold: true },
+                    { text: formatCOP(ps.companyBase25Total), color: '#334155', bold: true },
+                    { text: ps.totalCommissions > 0 ? formatCOP(ps.totalCommissions) : '$0', color: ps.totalCommissions > 0 ? '#1d4ed8' : '#94a3b8', bold: true },
+                    { text: formatCOP(ps.totalCompanyOwed), color: '#0f172a', bold: true },
+                    { text: balText, color: balColor, bold: true }
+                ];
+
+                let cx = 24;
+                vals.forEach((v, i) => {
+                    ctx.fillStyle = v.color;
+                    ctx.font = `${v.bold ? 'bold ' : ''}12px Inter, Arial, sans-serif`;
+                    ctx.textAlign = i === 0 ? 'left' : i === 1 ? 'center' : 'right';
+                    const tx = i === 0 ? cx + 10 : i === 1 ? cx + colWidths[i] / 2 : cx + colWidths[i] - 10;
+                    ctx.fillText(v.text, tx, y + 26);
+                    cx += colWidths[i];
+                });
+            });
+
+            const link = document.createElement('a');
+            link.download = `resumen_personas_${getDateSuffixForFile()}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Imagen descargada correctamente', 'success');
+        }
+
+        function exportPersonSummaryToImage() {
+            const dateFiltered = records.filter(r => selectedDateFilter === 'ALL' || (r.date || 'Sin fecha') === selectedDateFilter);
+            if (dateFiltered.length === 0) {
+                showToast('No hay datos por persona para capturar', 'warning');
+                return;
+            }
+
+            if (typeof html2canvas !== 'undefined') {
+                showToast('Generando imagen...', 'info');
+                html2canvas(els.summaryByPersonSection, {
+                    backgroundColor: '#ffffff',
+                    scale: 2,
+                    useCORS: true
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = `resumen_personas_${getDateSuffixForFile()}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    showToast('Imagen descargada correctamente', 'success');
+                }).catch(err => {
+                    console.error('Fallback canvas por error html2canvas:', err);
+                    exportPersonSummaryCanvasFallback(dateFiltered);
+                });
+            } else {
+                exportPersonSummaryCanvasFallback(dateFiltered);
+            }
+        }
+
+        /**
+         * =====================================================
          * EVENTOS
          * =====================================================
          */
@@ -1061,16 +1352,14 @@
             render();
         });
 
-        // Checkbox dividir comisión extra
-        els.chkCommissionSplit.addEventListener('change', () => {
-            splitCommission = els.chkCommissionSplit.checked;
-            saveState();
-            render();
-        });
-
         // Copiar resumen
         els.btnCopySummaryHeader.addEventListener('click', copySummaryToClipboard);
         els.btnCopySummaryTable.addEventListener('click', copySummaryToClipboard);
+
+        // Exportar a Excel e Imagen
+        els.btnExportRecordsExcel.addEventListener('click', exportRecordsToExcel);
+        els.btnExportPersonExcel.addEventListener('click', exportPersonSummaryToExcel);
+        els.btnExportPersonImage.addEventListener('click', exportPersonSummaryToImage);
 
         // Modal limpiar todo
         function openClearModal() {
