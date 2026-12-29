@@ -63,7 +63,16 @@
                 <h1 class="text-xl font-bold tracking-tight">Calculadora de Domicilios</h1>
                 <p class="text-xs text-slate-400">Liquidación 75% / 25% · Cupones · Comisiones</p>
             </div>
-            <div class="flex items-center gap-2 self-end sm:self-auto">
+            <div class="flex flex-wrap items-center justify-end gap-2 self-end sm:self-auto">
+                <div id="userSessionBadge"
+                    class="hidden items-center gap-2 bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-1.5 text-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" title="En línea"></span>
+                    <span id="activeUserName" class="font-semibold text-slate-100 max-w-[140px] truncate">Usuario</span>
+                    <button id="btnLogout" type="button"
+                        class="text-slate-300 hover:text-rose-300 font-semibold border-l border-slate-600 pl-2 transition">
+                        Salir
+                    </button>
+                </div>
                 <button id="btnCopySummaryHeader"
                     class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-semibold px-4 py-2 rounded-xl shadow transition">
                     Copiar Resumen
@@ -337,6 +346,118 @@
                     class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition">Sí,
                     limpiar todo</button>
             </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE INICIO DE SESIÓN / REGISTRO -->
+    <div id="authModal"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div
+            class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 animate-fade-in-up my-auto">
+            <div class="text-center mb-5">
+                <div
+                    class="w-12 h-12 rounded-2xl bg-slate-900 text-emerald-400 flex items-center justify-center mx-auto mb-3 shadow-md">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                    </svg>
+                </div>
+                <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Calculadora de Domicilios</h2>
+                <p class="text-xs text-slate-500 mt-1">Inicia sesión o crea tu cuenta para continuar</p>
+            </div>
+
+            <!-- Selector de pestañas -->
+            <div class="grid grid-cols-2 gap-1 p-1 bg-slate-100 rounded-xl mb-5">
+                <button id="tabLogin" type="button"
+                    class="py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition">
+                    Iniciar sesión
+                </button>
+                <button id="tabRegister" type="button"
+                    class="py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition">
+                    Registrarse
+                </button>
+            </div>
+
+            <!-- Mensaje de estado / error -->
+            <div id="authAlert" class="hidden mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border"></div>
+
+            <!-- Formulario: Iniciar sesión -->
+            <form id="loginForm" class="space-y-4" novalidate>
+                <div>
+                    <label for="loginEmail" class="block text-xs font-semibold text-slate-700 mb-1">Correo
+                        electrónico</label>
+                    <input id="loginEmail" type="email" autocomplete="email" required placeholder="tu@correo.com"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                </div>
+                <div>
+                    <label for="loginPassword"
+                        class="block text-xs font-semibold text-slate-700 mb-1">Contraseña</label>
+                    <div class="relative">
+                        <input id="loginPassword" type="password" autocomplete="current-password" required
+                            placeholder="Tu contraseña"
+                            class="w-full rounded-xl border border-slate-300 pl-3.5 pr-16 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        <button type="button" data-toggle-password="loginPassword"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500 hover:text-slate-800 px-1.5 py-1">
+                            Ver
+                        </button>
+                    </div>
+                </div>
+                <button id="btnLoginSubmit" type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] text-white text-sm font-semibold py-2.5 rounded-xl shadow transition">
+                    Ingresar
+                </button>
+            </form>
+
+            <!-- Formulario: Registrarse -->
+            <form id="registerForm" class="hidden space-y-3.5" novalidate>
+                <div>
+                    <label for="registerName" class="block text-xs font-semibold text-slate-700 mb-1">Nombre
+                        completo</label>
+                    <input id="registerName" type="text" autocomplete="name" required placeholder="Ej: Carlos Pérez"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                </div>
+                <div>
+                    <label for="registerEmail" class="block text-xs font-semibold text-slate-700 mb-1">Correo
+                        electrónico</label>
+                    <input id="registerEmail" type="email" autocomplete="email" required placeholder="tu@correo.com"
+                        class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                </div>
+                <div>
+                    <label for="registerPassword" class="block text-xs font-semibold text-slate-700 mb-1">Contraseña
+                        (mín. 6 caracteres)</label>
+                    <div class="relative">
+                        <input id="registerPassword" type="password" autocomplete="new-password" required
+                            placeholder="Crea una contraseña"
+                            class="w-full rounded-xl border border-slate-300 pl-3.5 pr-16 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        <button type="button" data-toggle-password="registerPassword"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500 hover:text-slate-800 px-1.5 py-1">
+                            Ver
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label for="registerPasswordConfirm"
+                        class="block text-xs font-semibold text-slate-700 mb-1">Confirmar contraseña</label>
+                    <div class="relative">
+                        <input id="registerPasswordConfirm" type="password" autocomplete="new-password" required
+                            placeholder="Repite la contraseña"
+                            class="w-full rounded-xl border border-slate-300 pl-3.5 pr-16 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition">
+                        <button type="button" data-toggle-password="registerPasswordConfirm"
+                            class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-slate-500 hover:text-slate-800 px-1.5 py-1">
+                            Ver
+                        </button>
+                    </div>
+                </div>
+                <button id="btnRegisterSubmit" type="submit"
+                    class="w-full inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed active:scale-[0.99] text-white text-sm font-semibold py-2.5 rounded-xl shadow transition">
+                    Crear cuenta
+                </button>
+            </form>
+
+            <p class="mt-4 text-center text-[11px] text-slate-400">
+                Tu acceso y estado de actividad se registran en la hoja de control.
+            </p>
         </div>
     </div>
 
@@ -1395,50 +1516,458 @@
 
         /**
          * =====================================================
-         * DETECCIÓN DE IP Y DISPOSITIVO (ipify)
+         * USUARIOS, SESIÓN ACTIVA Y GOOGLE SHEETS
          * =====================================================
          */
         // Pega aquí la URL de tu Google Apps Script (termina en /exec)
         const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwk2UtR5_3zqlUgUbBqYYlsY8Y3ixnDS6xL1QHr8EYwntCID809cXWpnyBIRx6P52WbbA/exec';
+        const AUTH_STORAGE_KEY = 'calculadora_domicilios_session_v1';
+        const HEARTBEAT_INTERVAL_MS = 45 * 1000; // 45 segundos (para detectar inactividad rápido sin saturar Apps Script)
+
+        const authEls = {
+            modal: document.getElementById('authModal'),
+            tabLogin: document.getElementById('tabLogin'),
+            tabRegister: document.getElementById('tabRegister'),
+            alert: document.getElementById('authAlert'),
+            loginForm: document.getElementById('loginForm'),
+            loginEmail: document.getElementById('loginEmail'),
+            loginPassword: document.getElementById('loginPassword'),
+            btnLoginSubmit: document.getElementById('btnLoginSubmit'),
+            registerForm: document.getElementById('registerForm'),
+            registerName: document.getElementById('registerName'),
+            registerEmail: document.getElementById('registerEmail'),
+            registerPassword: document.getElementById('registerPassword'),
+            registerPasswordConfirm: document.getElementById('registerPasswordConfirm'),
+            btnRegisterSubmit: document.getElementById('btnRegisterSubmit'),
+            userSessionBadge: document.getElementById('userSessionBadge'),
+            activeUserName: document.getElementById('activeUserName'),
+            btnLogout: document.getElementById('btnLogout'),
+            visitorBadge: document.getElementById('visitorInfoBadge')
+        };
+
+        let currentSession = null;
+        let heartbeatTimer = null;
+        let lastHeartbeatAt = 0;
+        let inactiveSent = false;
+        let clientInfo = { device: detectDeviceName(), ip: 'No disponible' };
+
+        function detectDeviceName() {
+            const ua = navigator.userAgent || '';
+            if (/Android/i.test(ua)) return 'Celular Android';
+            if (/iPhone|iPad|iPod/i.test(ua)) return 'iPhone / iPad';
+            return 'Computador';
+        }
+
+        function updateVisitorBadge() {
+            if (!authEls.visitorBadge) return;
+            const statusPart = currentSession ? ` • Sesión activa: ${currentSession.name}` : '';
+            authEls.visitorBadge.textContent = `Dispositivo: ${clientInfo.device} • IP: ${clientInfo.ip}${statusPart}`;
+        }
 
         async function detectDeviceAndIP() {
-            const badge = document.getElementById('visitorInfoBadge');
-            const ua = navigator.userAgent || '';
-            let device = 'Computador';
-            if (/Android/i.test(ua)) device = 'Celular Android';
-            else if (/iPhone|iPad|iPod/i.test(ua)) device = 'iPhone / iPad';
+            clientInfo.device = detectDeviceName();
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 3000);
 
             try {
-                const res = await fetch('https://api.ipify.org?format=json');
+                const res = await fetch('https://api.ipify.org?format=json', { signal: controller.signal });
                 const data = await res.json();
-                const ip = data.ip || 'Desconocida';
+                clientInfo.ip = data.ip || 'Desconocida';
+            } catch (err) {
+                clientInfo.ip = 'No disponible';
+            } finally {
+                clearTimeout(timeoutId);
+                updateVisitorBadge();
+            }
+        }
 
-                const info = {
-                    ip,
-                    device,
-                    date: new Date().toLocaleString('es-CO')
-                };
-
-                if (badge) {
-                    badge.textContent = `Dispositivo: ${info.device} • IP: ${info.ip}`;
-                }
-
-                // Enviar a Google Sheets si ya configuraste la URL
-                if (GOOGLE_SHEET_URL) {
-                    await fetch(GOOGLE_SHEET_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain' },
-                        body: JSON.stringify(info)
-                    });
+        function saveSession(session) {
+            currentSession = session;
+            try {
+                if (session) {
+                    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+                } else {
+                    localStorage.removeItem(AUTH_STORAGE_KEY);
                 }
             } catch (err) {
-                if (badge) {
-                    badge.textContent = `Dispositivo: ${device} • IP no disponible`;
+                console.error('Error guardando sesión:', err);
+            }
+        }
+
+        function loadSession() {
+            try {
+                const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && parsed.email && parsed.sessionToken) {
+                    return parsed;
+                }
+            } catch (err) {
+                console.error('Error cargando sesión:', err);
+            }
+            return null;
+        }
+
+        function showAuthAlert(message, type = 'error') {
+            const styles = {
+                error: 'bg-rose-50 text-rose-700 border-rose-200',
+                success: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                info: 'bg-slate-50 text-slate-700 border-slate-200'
+            };
+            authEls.alert.className = `mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border ${styles[type] || styles.info}`;
+            authEls.alert.textContent = message;
+        }
+
+        function clearAuthAlert() {
+            authEls.alert.className = 'hidden mb-4 px-3.5 py-2.5 rounded-xl text-xs font-medium border';
+            authEls.alert.textContent = '';
+        }
+
+        function switchAuthTab(tab) {
+            clearAuthAlert();
+            const isLogin = tab === 'login';
+            authEls.loginForm.classList.toggle('hidden', !isLogin);
+            authEls.registerForm.classList.toggle('hidden', isLogin);
+
+            if (isLogin) {
+                authEls.tabLogin.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition';
+                authEls.tabRegister.className = 'py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition';
+                setTimeout(() => authEls.loginEmail.focus(), 50);
+            } else {
+                authEls.tabRegister.className = 'py-2 text-sm font-semibold rounded-lg bg-white text-slate-900 shadow-sm transition';
+                authEls.tabLogin.className = 'py-2 text-sm font-semibold rounded-lg text-slate-500 hover:text-slate-800 transition';
+                setTimeout(() => authEls.registerName.focus(), 50);
+            }
+        }
+
+        function openAuthModal(tab = 'login', alertMessage = '') {
+            authEls.modal.classList.remove('hidden');
+            authEls.modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+            switchAuthTab(tab);
+            if (alertMessage) showAuthAlert(alertMessage, 'error');
+        }
+
+        function closeAuthModal() {
+            authEls.modal.classList.add('hidden');
+            authEls.modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+            clearAuthAlert();
+        }
+
+        function updateHeaderSessionUI() {
+            if (currentSession) {
+                authEls.activeUserName.textContent = currentSession.name || currentSession.email;
+                authEls.userSessionBadge.title = currentSession.email;
+                authEls.userSessionBadge.classList.remove('hidden');
+                authEls.userSessionBadge.classList.add('flex');
+            } else {
+                authEls.userSessionBadge.classList.add('hidden');
+                authEls.userSessionBadge.classList.remove('flex');
+            }
+            updateVisitorBadge();
+        }
+
+        async function sendToSheet(payload) {
+            if (!GOOGLE_SHEET_URL) {
+                throw new Error('Falta configurar GOOGLE_SHEET_URL en index.html.');
+            }
+            const res = await fetch(GOOGLE_SHEET_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            });
+            const text = await res.text();
+            try {
+                return JSON.parse(text);
+            } catch (err) {
+                throw new Error('La hoja no respondió correctamente. Verifica que actualizaste e implementaste el nuevo Google Apps Script como Aplicación web ("Cualquier persona").');
+            }
+        }
+
+        function notifyInactiveOnExit() {
+            if (!currentSession || !GOOGLE_SHEET_URL || inactiveSent) return;
+            inactiveSent = true;
+            const payload = JSON.stringify({
+                action: 'inactive',
+                email: currentSession.email,
+                name: currentSession.name,
+                sessionToken: currentSession.sessionToken,
+                device: clientInfo.device,
+                ip: clientInfo.ip
+            });
+
+            // fetch con keepalive + no-cors es más confiable al cerrar pestaña frente a redirecciones 302 de Apps Script
+            try {
+                fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: payload
+                });
+                return;
+            } catch (err) {
+                console.warn('Fallback a sendBeacon al salir:', err);
+            }
+
+            if (navigator.sendBeacon) {
+                try {
+                    const blob = new Blob([payload], { type: 'text/plain;charset=utf-8' });
+                    navigator.sendBeacon(GOOGLE_SHEET_URL, blob);
+                } catch (err) {
+                    console.error('Error enviando estado de salida:', err);
                 }
             }
         }
-        detectDeviceAndIP();
+
+        async function sendHeartbeat() {
+            if (!currentSession) return;
+            inactiveSent = false;
+            lastHeartbeatAt = Date.now();
+            try {
+                const result = await sendToSheet({
+                    action: 'heartbeat',
+                    email: currentSession.email,
+                    name: currentSession.name,
+                    sessionToken: currentSession.sessionToken,
+                    device: clientInfo.device,
+                    ip: clientInfo.ip
+                });
+                if (result && result.ok === false && result.invalidSession) {
+                    stopHeartbeat();
+                    saveSession(null);
+                    updateHeaderSessionUI();
+                    openAuthModal('login', result.message || 'Tu sesión expiró. Vuelve a iniciar sesión.');
+                }
+            } catch (err) {
+                console.warn('No se pudo enviar latido de actividad:', err.message);
+            }
+        }
+
+        function startHeartbeat() {
+            stopHeartbeat();
+            heartbeatTimer = setInterval(() => {
+                if (document.visibilityState === 'visible') {
+                    sendHeartbeat();
+                }
+            }, HEARTBEAT_INTERVAL_MS);
+        }
+
+        function stopHeartbeat() {
+            if (heartbeatTimer) {
+                clearInterval(heartbeatTimer);
+                heartbeatTimer = null;
+            }
+        }
+
+        function setButtonLoading(button, isLoading, defaultText, loadingText) {
+            button.disabled = isLoading;
+            button.textContent = isLoading ? loadingText : defaultText;
+        }
+
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        // Alternar visibilidad de contraseñas
+        document.querySelectorAll('[data-toggle-password]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.getAttribute('data-toggle-password'));
+                if (!input) return;
+                const show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.textContent = show ? 'Ocultar' : 'Ver';
+            });
+        });
+
+        authEls.tabLogin.addEventListener('click', () => switchAuthTab('login'));
+        authEls.tabRegister.addEventListener('click', () => switchAuthTab('register'));
+
+        // Enviar: Iniciar sesión
+        authEls.loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAuthAlert();
+
+            const email = authEls.loginEmail.value.trim().toLowerCase();
+            const password = authEls.loginPassword.value;
+
+            if (!isValidEmail(email)) {
+                showAuthAlert('Ingresa un correo electrónico válido.');
+                authEls.loginEmail.focus();
+                return;
+            }
+            if (!password) {
+                showAuthAlert('Ingresa tu contraseña.');
+                authEls.loginPassword.focus();
+                return;
+            }
+
+            setButtonLoading(authEls.btnLoginSubmit, true, 'Ingresar', 'Verificando...');
+            try {
+                const result = await sendToSheet({
+                    action: 'login',
+                    email,
+                    password,
+                    device: clientInfo.device,
+                    ip: clientInfo.ip
+                });
+
+                if (!result || !result.ok) {
+                    showAuthAlert((result && result.message) || 'Correo o contraseña incorrectos.');
+                    return;
+                }
+
+                saveSession({
+                    name: result.user.name,
+                    email: result.user.email,
+                    sessionToken: result.sessionToken,
+                    loginAt: Date.now()
+                });
+                lastHeartbeatAt = Date.now();
+                inactiveSent = false;
+                authEls.loginPassword.value = '';
+                updateHeaderSessionUI();
+                closeAuthModal();
+                startHeartbeat();
+                showToast(`¡Bienvenido, ${result.user.name}!`, 'success');
+            } catch (err) {
+                showAuthAlert(err.message || 'No se pudo conectar con Google Sheets.');
+            } finally {
+                setButtonLoading(authEls.btnLoginSubmit, false, 'Ingresar', 'Verificando...');
+            }
+        });
+
+        // Enviar: Registrarse
+        authEls.registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAuthAlert();
+
+            const name = authEls.registerName.value.trim();
+            const email = authEls.registerEmail.value.trim().toLowerCase();
+            const password = authEls.registerPassword.value;
+            const confirmPassword = authEls.registerPasswordConfirm.value;
+
+            if (name.length < 2) {
+                showAuthAlert('Ingresa tu nombre completo (mínimo 2 caracteres).');
+                authEls.registerName.focus();
+                return;
+            }
+            if (!isValidEmail(email)) {
+                showAuthAlert('Ingresa un correo electrónico válido.');
+                authEls.registerEmail.focus();
+                return;
+            }
+            if (password.length < 6) {
+                showAuthAlert('La contraseña debe tener al menos 6 caracteres.');
+                authEls.registerPassword.focus();
+                return;
+            }
+            if (password !== confirmPassword) {
+                showAuthAlert('Las contraseñas no coinciden.');
+                authEls.registerPasswordConfirm.focus();
+                return;
+            }
+
+            setButtonLoading(authEls.btnRegisterSubmit, true, 'Crear cuenta', 'Registrando...');
+            try {
+                const result = await sendToSheet({
+                    action: 'register',
+                    name,
+                    email,
+                    password,
+                    device: clientInfo.device,
+                    ip: clientInfo.ip
+                });
+
+                if (!result || !result.ok) {
+                    showAuthAlert((result && result.message) || 'No se pudo completar el registro.');
+                    return;
+                }
+
+                saveSession({
+                    name: result.user.name,
+                    email: result.user.email,
+                    sessionToken: result.sessionToken,
+                    loginAt: Date.now()
+                });
+                lastHeartbeatAt = Date.now();
+                inactiveSent = false;
+                authEls.registerForm.reset();
+                updateHeaderSessionUI();
+                closeAuthModal();
+                startHeartbeat();
+                showToast(`Cuenta creada. ¡Bienvenido, ${result.user.name}!`, 'success');
+            } catch (err) {
+                showAuthAlert(err.message || 'No se pudo conectar con Google Sheets.');
+            } finally {
+                setButtonLoading(authEls.btnRegisterSubmit, false, 'Crear cuenta', 'Registrando...');
+            }
+        });
+
+        // Cerrar sesión
+        authEls.btnLogout.addEventListener('click', async () => {
+            const sessionToClose = currentSession;
+            stopHeartbeat();
+            saveSession(null);
+            updateHeaderSessionUI();
+            openAuthModal('login');
+            showToast('Sesión cerrada', 'info');
+
+            if (sessionToClose) {
+                try {
+                    await sendToSheet({
+                        action: 'logout',
+                        email: sessionToClose.email,
+                        name: sessionToClose.name,
+                        sessionToken: sessionToClose.sessionToken,
+                        device: clientInfo.device,
+                        ip: clientInfo.ip
+                    });
+                } catch (err) {
+                    console.warn('No se pudo registrar el cierre de sesión:', err.message);
+                }
+            }
+        });
+
+        // Marcar inactivo cuando el usuario cierra o abandona la pestaña
+        window.addEventListener('pagehide', notifyInactiveOnExit);
+        window.addEventListener('beforeunload', notifyInactiveOnExit);
+
+        // Si el navegador restaura la pestaña desde caché (bfcache), volver a marcar En línea
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted && currentSession) {
+                inactiveSent = false;
+                sendHeartbeat();
+            }
+        });
+
+        // Actualizar actividad al volver a la pestaña
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible' && currentSession) {
+                if (inactiveSent || Date.now() - lastHeartbeatAt > 15 * 1000) {
+                    sendHeartbeat();
+                }
+            }
+        });
+
+        // Inicialización de sesión y detección de dispositivo/IP
+        (async function initAuth() {
+            const saved = loadSession();
+            if (saved) {
+                currentSession = saved;
+                updateHeaderSessionUI();
+                startHeartbeat();
+            } else {
+                openAuthModal('login');
+            }
+
+            await detectDeviceAndIP();
+
+            if (currentSession) {
+                sendHeartbeat();
+            }
+        })();
     </script>
 </body>
 
